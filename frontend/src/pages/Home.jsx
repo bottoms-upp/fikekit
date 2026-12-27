@@ -6,28 +6,10 @@ function Home() {
   const { isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
 
-  const handleLogout = () => {
-    logout();
-    navigate("/");
-  };
 
   return (
     <>
-    <div>
-      {isAuthenticated ? (
-        <>
-          <Navbar/>
-          <p>Logged In</p>
-          <button onClick={handleLogout}>
-            Logout
-          </button>
-        </>
-      ) : (
-        <Navbar/>
-        
-      )}
-    </div>
-
+    <Navbar />
     <div>
       it is homepage data over here
     </div>
