@@ -1,5 +1,5 @@
 import { Routes, Route } from "react-router-dom";
-import { Home, Login, Register } from "./pages";
+import { Home, Login, Register, DashBoard } from "./pages";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -13,7 +13,8 @@ function App() {
         path="/dashboard"
         element={
           <ProtectedRoute>
-            <div>Dashboard - Authenticated User</div>
+            <DashBoard/>
+            {/* <div>Dashboard - Authenticated User</div> */}
           </ProtectedRoute>
         }
       />

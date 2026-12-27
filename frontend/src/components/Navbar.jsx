@@ -1,14 +1,21 @@
-import { Link, useNavigate } from "react-router-dom";
+import { data, Link, useNavigate } from "react-router-dom";
 import { api } from "../utils/api";
+import { useAuth } from "../context/AuthContext";
+import { useState } from "react";
 
-const testAuth = async () => {
-  const response = await api("/api/auth/me");
-  const data = await response.text();
-
-  console.log(data);
-};
 function Navbar() {
+  const { isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
+  const [data, setData] = useState({});
+
+  const testAuth = async () => {
+    const response = await api("/api/auth/me");
+    const d = await response.json();
+    setData(d);
+    console.log(d);
+  };
+
+  
 
   return (
     <nav className="bg-gray-900 text-white px-8 py-4 flex items-center justify-between">
@@ -31,24 +38,35 @@ function Navbar() {
           About
         </Link>
 
-        <button
-          onClick={() => navigate("/login")}
-          className="bg-yellow-400 text-gray-900 px-5 py-2 rounded-lg font-semibold hover:bg-yellow-300"
-        >
-          Login
-        </button>
-        <button
-          onClick={() => navigate("/register")}
-          className="bg-yellow-400 text-gray-900 px-5 py-2 rounded-lg font-semibold hover:bg-yellow-300"
-        >
-          Register
-        </button>
-        <button
-          onClick={testAuth}
-          className="bg-yellow-400 text-gray-900 px-5 py-2 rounded-lg font-semibold hover:bg-yellow-300"
-        >
-          test
-        </button>
+        {isAuthenticated ? (
+          <>
+            <div className="flex items-center gap-4">
+              <button onClick={testAuth}>{data.name || "Profile"}</button>
+
+              <button
+                onClick={logout}
+                className="bg-yellow-400 text-gray-900 px-5 py-2 rounded-lg font-semibold hover:bg-yellow-300"
+              >
+                Logout
+              </button>
+            </div>
+          </>
+        ) : (
+          <div>
+            <button
+              onClick={() => navigate("/login")}
+              className="bg-yellow-400 text-gray-900 px-5 py-2 rounded-lg font-semibold hover:bg-yellow-300"
+            >
+              Login
+            </button>
+            <button
+              onClick={() => navigate("/register")}
+              className="bg-yellow-400 text-gray-900 px-5 py-2 rounded-lg font-semibold hover:bg-yellow-300"
+            >
+              Register
+            </button>
+          </div>
+        )}
       </div>
     </nav>
   );

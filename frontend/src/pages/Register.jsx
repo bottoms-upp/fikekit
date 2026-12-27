@@ -61,7 +61,9 @@ function Register() {
     <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
       <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-lg">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-yellow-500">FileKit</h1>
+          <Link to="/" className="text-3xl font-bold text-yellow-500">
+            FileKit
+          </Link>
           <h2 className="text-2xl font-bold mt-4 text-gray-900">
             Welcome Back!
           </h2>

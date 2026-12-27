@@ -1,5 +1,6 @@
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
+import Navbar from "../components/Navbar";
 
 function Home() {
   const { isAuthenticated, logout } = useAuth();
@@ -7,22 +8,30 @@ function Home() {
 
   const handleLogout = () => {
     logout();
-    navigate("/login");
+    navigate("/");
   };
 
   return (
+    <>
     <div>
       {isAuthenticated ? (
         <>
+          <Navbar/>
           <p>Logged In</p>
           <button onClick={handleLogout}>
             Logout
           </button>
         </>
       ) : (
-        <p>Not Logged In</p>
+        <Navbar/>
+        
       )}
     </div>
+
+    <div>
+      it is homepage data over here
+    </div>
+    </>
   );
 }
 
