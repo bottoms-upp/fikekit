@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-
+import logo from "../assets/filekit-logo.png";
 // const API_URL = '/api/auth/register'
 
 function Register() {
@@ -60,9 +60,9 @@ function Register() {
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
       <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-lg">
-        <div className="text-center mb-8">
-          <Link to="/" className="text-3xl font-bold text-yellow-500">
-            FileKit
+        <div className="text-center mb-8 flex flex-col items-center justify-center gap-2">
+          <Link to="/">
+            <img src={logo} alt="FileKit home" className="h-12 w-auto" />
           </Link>
           <h2 className="text-2xl font-bold mt-4 text-gray-900">
             Welcome Back!

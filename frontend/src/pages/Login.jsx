@@ -1,7 +1,7 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import logo from "../assets/filekit-logo.png";
 
 function Login() {
   const { login } = useAuth();
@@ -56,9 +56,9 @@ function Login() {
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
       <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-lg">
-        <div className="text-center mb-8">
-          <Link to="/" className="text-3xl font-bold text-yellow-500">
-            FileKit
+        <div className="text-center mb-8 flex flex-col items-center justify-center gap-2">
+          <Link to="/">
+            <img src={logo} alt="FileKit home" className="h-12 w-auto" />
           </Link>
           <h2 className="text-2xl font-bold mt-4 text-gray-900">
             Welcome Back!
@@ -117,9 +117,7 @@ function Login() {
             </Link>
           </div>
 
-          {error && (
-            <p className="text-sm text-red-600">{error}</p>
-          )}
+          {error && <p className="text-sm text-red-600">{error}</p>}
 
           <button
             type="submit"
